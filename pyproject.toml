@@ -1,0 +1,59 @@
+[project]
+name = "mcp-openai-ads"
+version = "0.1.0"
+description = "Unofficial MCP server for the OpenAI Ads (ads in ChatGPT) Advertiser API: read-only by default, guarded writes, multiple accounts."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nikolay Mokhnachev" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "openai", "chatgpt-ads", "openai-ads", "advertising", "claude", "codex"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    # Upper bound is required: mcp 2.0 removed mcp.server.fastmcp.
+    "mcp[cli]>=1.10,<2",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "respx>=0.21", "ruff>=0.5"]
+
+[project.scripts]
+mcp-openai-ads = "mcp_openai_ads.server:main"
+
+[project.urls]
+Homepage = "https://github.com/nikolaymokh-dev/mcp-openai-ads"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_openai_ads"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = ["live: hits the real OpenAI Ads API (needs OPENAI_ADS_API_KEY)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
